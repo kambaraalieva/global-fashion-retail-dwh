@@ -47,10 +47,11 @@ sql/
   bl_3nf/               3NF DDL
   bl_dm/                star schema DDL, partitioned fact, materialized view
   bl_cl/                functions, procedures, logging and test tables, grants
+  reports/              structure, business questions, transactions/ACID, import/export
 data/sample/            1,000-row samples of each source (full data is not in git)
 security/sql_injection/ SQL injection demo and defences
-scripts/                95/5 initial-load / increment split script
-docs/                   business template, project overview deck, source-to-target mapping
+scripts/                95/5 split script, backup_restore.sh (pg_dump / pg_restore)
+docs/                   business template, deck, source-to-target mapping, LAB_MAPPING.md
 ```
 
 ## How to run
@@ -84,6 +85,13 @@ docs/                   business template, project overview deck, source-to-targ
    SELECT * FROM bl_cl.mta_process_log ORDER BY log_id DESC LIMIT 20;
    SELECT * FROM bl_dm.mv_sales_monthly ORDER BY sales_month;
    ```
+
+5. **Business reports and course demos:**
+   ```bash
+   psql -d gfr_dwh -f sql/reports/02_business_questions.sql
+   ./scripts/backup_restore.sh gfr_dwh
+   ```
+   See [`docs/LAB_MAPPING.md`](docs/LAB_MAPPING.md) for how each course lab is used in the project.
 
 ## Verified
 

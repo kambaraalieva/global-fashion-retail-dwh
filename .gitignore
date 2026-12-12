@@ -14,3 +14,7 @@ Thumbs.db
 .idea/
 __pycache__/
 *.pyc
+
+# Backups and exports produced by scripts/backup_restore.sh and 04_import_export.sql
+backups/
+export_*.csv
