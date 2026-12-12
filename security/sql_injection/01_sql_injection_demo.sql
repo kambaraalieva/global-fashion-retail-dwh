@@ -2,12 +2,12 @@
 -- 01_sql_injection_demo.sql
 -- Global Fashion Retail DWH - SQL Injection: attack and defence
 --
--- Run step by step in pgAdmin / DBeaver / psql during the presentation.
+-- Each block can be executed separately.
 -- Runs against the real DWH tables (bl_dm.dim_customers, bl_dm.dim_employees_scd)
 -- after sql/deploy.sql and CALL bl_cl.p_load_all(). Run the CLEAN-UP block at the end.
 --
--- Story: the BI team wants a "customers by country" report. A developer
--- builds it with dynamic SQL by gluing user input into the query string.
+-- Scenario: a "customers by country" report built with dynamic SQL that
+-- concatenates user input into the query string.
 -- =====================================================================
 
 
@@ -26,7 +26,7 @@ BEGIN
                 FROM bl_dm.dim_customers
                WHERE cust_country = ''' || p_country || '''';
 
-    RAISE NOTICE 'Executed SQL: %', v_sql;   -- shows the audience what really runs
+    RAISE NOTICE 'Executed SQL: %', v_sql;   -- prints the final SQL text
     RETURN QUERY EXECUTE v_sql;
 END;
 $$;
@@ -65,9 +65,11 @@ SELECT * FROM bl_cl.f_rpt_customers_by_country_unsafe(
 
 -- =====================================================================
 -- PART 2. THE SAME BUG IN IDENTIFIERS (partition maintenance)
--- Your partition load builds table names dynamically. If a name is ever
--- taken from input and concatenated, the attacker can chain a 2nd command.
--- We demo it on a throw-away table so nothing real is harmed.
+-- Partition maintenance builds table names dynamically. If a name were
+-- taken from input and concatenated, a second command could be chained.
+-- The production procedures (p_load_fct_sales_month, p_load_fct_sales_window)
+-- avoid this with quote_ident() / format('%I'). The unsafe version below
+-- runs only against a scratch table, bl_cl.demo_victim.
 -- =====================================================================
 CREATE TABLE IF NOT EXISTS bl_cl.demo_victim (id INT);
 INSERT INTO bl_cl.demo_victim VALUES (1),(2),(3);

@@ -7,7 +7,7 @@ Run:      python 02_app_injection_demo.py
 Connection settings come from environment variables (defaults below):
     PGHOST, PGPORT, PGDATABASE, PGUSER, PGPASSWORD
 
-Inputs to type during the demo:
+Example inputs:
     Germany                                   -> normal search
     ' OR '1'='1                               -> returns every customer
     x' UNION ALL SELECT cust_name, cust_email, cust_phone FROM bl_dm.dim_customers --

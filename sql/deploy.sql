@@ -8,7 +8,7 @@
 --     psql -d <your_db> -c "CALL bl_cl.p_load_all();"
 --
 -- WARNING: steps 1 and 3 DROP and recreate the sa_*, bl_3nf and bl_cl
--- schemas. Run it on an empty database, not on one with data you need.
+-- schemas. Intended for an empty database only.
 -- =====================================================================
 \set ON_ERROR_STOP on
 \echo '== 1. Extensions, file server, staging schemas'
