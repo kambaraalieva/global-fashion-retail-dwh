@@ -1,0 +1,16 @@
+# Full source data is too large for GitHub (138 MB / 250 MB); only samples are committed
+*.csv
+!data/sample/*.csv
+
+# Secrets and local settings
+.env
+*.pgpass
+config.local.*
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+*.pyc

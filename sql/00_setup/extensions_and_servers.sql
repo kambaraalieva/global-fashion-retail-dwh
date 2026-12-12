@@ -1,0 +1,13 @@
+DROP SCHEMA IF EXISTS sa_us_sales CASCADE;
+
+
+DROP SCHEMA IF EXISTS sa_intl_sales CASCADE;
+
+
+CREATE EXTENSION IF NOT EXISTS file_fdw;
+
+
+CREATE SERVER IF NOT EXISTS srv_files FOREIGN DATA WRAPPER file_fdw;
+
+
+-- ================= SOURCE SYSTEM 1: UNITED STATES =================;
